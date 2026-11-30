@@ -258,7 +258,7 @@ module Util
       end
     end
 
-    params[:path] = URI.escape(path)
+    params[:path] = URI::DEFAULT_PARSER.escape(path)
 
     begin
       URI::Generic.build(params)
@@ -272,7 +272,7 @@ module Util
   def uri_to_path(uri)
     return unless uri.is_a?(URI)
 
-    path = URI.unescape(uri.path)
+    path = URI::DEFAULT_PARSER.unescape(uri.path)
 
     if Puppet.features.microsoft_windows? and uri.scheme == 'file'
       if uri.host

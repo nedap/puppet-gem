@@ -7,7 +7,7 @@
 
 
 module Puppet
-  PUPPETVERSION = "3.8.7.stpst.11"
+  PUPPETVERSION = "3.8.7.stpst.12"
 
   ##
   # version is a public API method intended to always provide a fast and
